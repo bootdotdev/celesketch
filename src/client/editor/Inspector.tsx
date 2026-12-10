@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react'
 import { typeInfo } from '../../shared/catalog'
 import { COLOR_SLOTS, DEFAULT_COLOR, DEFAULT_THEME, HEX_COLOR, THEMES, pipeColors } from '../../shared/themes'
-import { TIERS, type Connection } from '../../shared/model'
+import { endpointLabel, TIERS, type Connection } from '../../shared/model'
 import { innerSide, projectConnection } from '../../shared/projection'
 import type { ConnectionPatch } from '../../shared/ops'
 import { Icon } from '../Icon'
@@ -43,6 +43,7 @@ const arrows = { forward: 'd-fwd', backward: 'd-back', both: 'd-both' } as const
 const trafficFields = ['frequency', 'thickness', 'speed'] as const
 
 function ConnectionSummary({ conn }: { conn: Connection }) {
+  const model = useExplorer(s => s.model)
   const { direction, traffic } = conn
   const encryption = traffic?.encrypted
   return <div className="panel sheet conn summary">
@@ -52,6 +53,8 @@ function ConnectionSummary({ conn }: { conn: Connection }) {
       {encryption !== undefined && <span role="img" aria-label={encryption ? 'Encrypted' : 'Unencrypted'} title={encryption ? 'Encrypted' : 'Unencrypted'}>
         <Icon name={encryption ? 'lock' : 'unlock'} /></span>}
     </div>
+    {(['from', 'to'] as const).map(side =>
+      <div key={side} className="prop end"><span className="label">{side}</span><span className="end-name">{endpointLabel(model, conn[side])}</span></div>)}
     {trafficFields.map(key => {
       const tier = traffic?.[key]
       return tier && <div key={key} className="prop"><span className="label">{key}</span>

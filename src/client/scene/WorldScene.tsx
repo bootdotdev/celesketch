@@ -323,6 +323,9 @@ const PipeNode = memo(function PipeNode({ route, conn, visual, model, emphasis }
     if (pluggedTo && pts.length > 1) pts[pts.length - 1] = inward(pts[pts.length - 1], pts[pts.length - 2])
     return pts
   }, [route.points, pluggedFrom, pluggedTo])
+  // A pipe that leaves this level says where its far end is.
+  const { from, to } = route.ends
+  const remote = from.kind === 'external' ? `from ${from.remoteLabel}` : to.kind === 'external' ? `to ${to.remoteLabel}` : null
   return (
     <group>
       <Pipe
@@ -357,7 +360,12 @@ const PipeNode = memo(function PipeNode({ route, conn, visual, model, emphasis }
           clickConnection(conn.id, e.nativeEvent.shiftKey || e.nativeEvent.metaKey)
         }}
       />
-      {selected && <SceneLabel position={route.labelAnchor} center priority={11}><span className="strand-name" style={{ borderColor: fromColor }}>{conn.name}</span></SceneLabel>}
+      {(selected || hovered) && <SceneLabel position={route.labelAnchor} center priority={11}>
+        <div className="strand-label">
+          <span className="strand-name" style={{ borderColor: fromColor }}>{conn.name}</span>
+          {remote && <div className="strand-remote">{remote}</div>}
+        </div>
+      </SceneLabel>}
       {route.sockets.map(socket => (
         <Socket key={socket.side} dim={dim} lit={lit} point={socket.point} kind={socket.kind}
           color={socket.side === 'from' ? fromColor : toColor} connId={conn.id} side={socket.side} end={route.ends[socket.side]} targetable={targetable} />
