@@ -1,0 +1,1 @@
+Model the public GitHub repository the user named. If they have not given a URL, ask for one and wait. Clone it into a fresh temporary directory and build the map from that checkout. If cloning fails, explain the error and ask for a working link.

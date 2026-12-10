@@ -1,0 +1,8 @@
+# Use https://www.celesketch.com in production. Local callback: http://localhost:8787/api/auth/github/callback
+PUBLIC_URL=http://localhost:8787
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+# Customer.io US App API key. Leave empty to log email links to the dev server instead of sending.
+CUSTOMERIO_APP_API_KEY=
+# Write key for the celesketch_app Data Pipelines source. Leave empty to log contacts instead of sending.
+CUSTOMERIO_CDP_API_KEY=
