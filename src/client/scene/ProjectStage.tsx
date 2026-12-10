@@ -27,7 +27,7 @@ export function ProjectStage({ ready, initialView, embedded = false, logo, child
   const [focused, setFocused] = useState(false)
   const keysEnabled = !embedded || focused
   useShortcuts({ editable: false, enabled: keysEnabled })
-  useWorldHistory(!embedded)
+  useWorldHistory()
   useEffect(() => {
     if (!ready) setSceneReady(false)
   }, [ready])
