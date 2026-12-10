@@ -1,6 +1,6 @@
 import { CameraControls } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { DEFAULT_FOV, defaultCamera } from '../../shared/camera'
 import { boundsOf, boxCenter } from '../../shared/catalog'
@@ -11,7 +11,7 @@ import { TouchTwistTracker } from './touchTwist'
 import { blocksSceneKeys, isTextEntry } from '../shortcuts'
 import { requestRoutes } from './routes'
 import { useExplorer, type Director, type Pose } from '../store'
-import { createRenderer, useRendererUnavailable, LightRig, Post, SkyStars } from './Render'
+import { createRenderer, useBufferLimit, useRendererUnavailable, LightRig, Post, SkyStars } from './Render'
 import { WorldScene } from './WorldScene'
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -581,6 +581,12 @@ function FirstFrame({ onReady }: { onReady: () => void }) {
   return null
 }
 
+function LongestEdge({ onChange }: { onChange: (pixels: number) => void }) {
+  const longest = useThree(s => Math.max(s.size.width, s.size.height))
+  useEffect(() => onChange(longest), [longest, onChange])
+  return null
+}
+
 export function Explorer({ initialView, autoRotate, holdRotation = false, keysEnabled = true, onCapture, onReady }: {
   initialView?: InitialView
   autoRotate?: boolean
@@ -589,7 +595,12 @@ export function Explorer({ initialView, autoRotate, holdRotation = false, keysEn
   onCapture?: (canvas: HTMLCanvasElement) => void
   onReady?: () => void
 }) {
-  if (useRendererUnavailable()) return <p className="scene-unavailable meta" role="status">This browser has WebGL turned off, so the 3D view can't load.</p>
+  // A drawing buffer past the backend's limit renders as a black screen, so the pixel ratio gives way first.
+  const limit = useBufferLimit()
+  const [longest, setLongest] = useState(0)
+  const cap = longest ? limit / longest : Infinity
+  if (useRendererUnavailable()) return <p className="scene-unavailable" role="status">
+    This browser has WebGL turned off, so the 3D map can't load.<span>Turn WebGL on in your browser's settings, then reload.</span></p>
   return (
     <Canvas
       onCreated={({ gl }) => { gl.domElement.tabIndex = -1 }}
@@ -600,9 +611,10 @@ export function Explorer({ initialView, autoRotate, holdRotation = false, keysEn
         else s.set({ mode: { kind: 'select' } })
       }}
       flat
-      dpr={[1, 2]}
+      dpr={[Math.min(1, cap), Math.min(2, cap)]}
       camera={{ fov: DEFAULT_FOV, near: 0.1, far: 600, position: [20, 20, 20] }}
       gl={createRenderer as never}>
+      <LongestEdge onChange={setLongest} />
       <Atmosphere />
       <DepthScaler />
       <ambientLight intensity={0.4} />

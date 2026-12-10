@@ -11,6 +11,8 @@ import { max, clamp, distance, float, instancedBufferAttribute, mix, pass, scree
 import { PMREMGenerator, PointsNodeMaterial, RenderPipeline, WebGPURenderer, type Node } from 'three/webgpu'
 
 export const useRendererUnavailable = create<boolean>(() => false)
+/** Longest edge, in pixels, the graphics backend can draw to. Privacy modes can report as little as 2048. */
+export const useBufferLimit = create<number>(() => Infinity)
 
 export async function createRenderer(props: { canvas: HTMLCanvasElement | OffscreenCanvas }) {
   const r = new WebGPURenderer({ canvas: props.canvas as HTMLCanvasElement, antialias: true, powerPreference: 'high-performance' })
@@ -20,7 +22,11 @@ export async function createRenderer(props: { canvas: HTMLCanvasElement | Offscr
     useRendererUnavailable.setState(true)
     throw error
   }
-  const backend = (r.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2 fallback'
+  const { isWebGPUBackend, device, gl } = r.backend as { isWebGPUBackend?: boolean; device?: { limits: { maxTextureDimension2D: number } }; gl?: WebGL2RenderingContext }
+  const backend = isWebGPUBackend ? 'WebGPU' : 'WebGL2 fallback'
+  const limit = isWebGPUBackend ? device?.limits.maxTextureDimension2D
+    : gl && Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE))
+  if (limit) useBufferLimit.setState(limit)
   console.info(`Celesketch renderer: ${backend}`)
   if (import.meta.env.DEV) (globalThis as { __renderer?: unknown }).__renderer = r
   return r
