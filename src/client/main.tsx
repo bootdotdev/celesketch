@@ -6,6 +6,7 @@ import { PreviewCard } from './pages/PreviewCard'
 import { AboutPage, ConnectPage, ConsentPage, HomePage, ProjectsPage } from './pages/Pages'
 import { ViewerPage } from './pages/ViewerPage'
 import { DiscoverPage } from './pages/DiscoverPage'
+import { PrivacyPage, TermsPage } from './pages/Legal'
 import { useExplorer } from './store'
 import './styles.css'
 
@@ -44,6 +45,8 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/card/home" element={<PreviewCard home />} />
         <Route path="/card/:id/:revision" element={<PreviewCard />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/authorize" element={<ConsentPage />} />
         <Route path="/connect/:id" element={<ConnectPage />} />
         <Route path="/verify" element={<HomePage key="verify" auth="verify" />} />

@@ -110,6 +110,7 @@ export function HomePage({ auth = 'login' }: { auth?: AuthMode }) {
         <a href={copy.learnUrl}>{copy.credit}</a>
         <Link to="/about">About</Link>
         <a className="footer-github" href={copy.repoUrl} aria-label="Celesketch on GitHub"><GithubMark /></a>
+        <span className="footer-legal"><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link></span>
       </footer>
     </div>
   )

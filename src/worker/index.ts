@@ -218,7 +218,7 @@ export default {
       if (req.method === 'GET' || req.method === 'HEAD') {
         const path = url.pathname
         const project = /^\/p\/([^/]+)$/.exec(path)
-        if (path === '/' || path === '/about' || path === '/discover' || path === '/projects' || project) {
+        if (['/', '/about', '/discover', '/projects', '/terms', '/privacy'].includes(path) || project) {
           const row = project ? await projectRow(env.DB, project[1]) : undefined
           const head = path === '/projects' ? undefined : pageHead(base, path, row)
           const withAccount = path === '/' || path === '/projects'
