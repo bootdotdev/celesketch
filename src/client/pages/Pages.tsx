@@ -106,7 +106,11 @@ export function HomePage({ auth = 'login' }: { auth?: AuthMode }) {
           {notice && <div className="toasts" role="status"><div className="toast"><span className="t">{notice}</span></div></div>}
         </main>
       </div>
-      <footer className="home-footer"><a href={copy.learnUrl}>{copy.credit}</a><Link to="/about">About</Link></footer>
+      <footer className="home-footer">
+        <a href={copy.learnUrl}>{copy.credit}</a>
+        <Link to="/about">About</Link>
+        <a className="footer-github" href={copy.repoUrl} aria-label="Celesketch on GitHub"><GithubMark /></a>
+      </footer>
     </div>
   )
 }

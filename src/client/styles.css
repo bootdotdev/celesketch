@@ -542,6 +542,10 @@ body:has(.home) { overflow:auto; }
 .hero p,.about-page p { color:#c4bfb3; font-size:17px; line-height:1.55; max-width:390px; margin:20px 0; }
 .home-footer { margin-top:auto; padding:20px clamp(20px,4vw,68px); position:relative; display:flex; gap:24px; width:fit-content; }
 .home-footer a,.viewer-about { color:#b5b0a3; font:12px var(--mono); }
+.home-footer { align-items:center; }
+.footer-github { display:inline-flex; align-items:center; justify-content:center; }
+.footer-github svg { width:16px; height:16px; }
+.footer-github:hover { color:var(--accent); }
 .viewer-about { position:absolute; bottom:18px; left:20px; z-index:6; }
 .about-page { position:relative; display:flex; flex-direction:column; height:100%; overflow:auto;
   background:radial-gradient(ellipse 56% 48% at 74% 6%,rgb(254 246 214 / .1),transparent 62%),radial-gradient(ellipse 46% 42% at 16% 90%,rgb(254 246 214 / .05),transparent 60%),var(--bg); }
@@ -598,6 +602,7 @@ body:has(.home) { overflow:auto; }
   .agent-pill .follow { margin-right:-12px; padding:0 12px; }
   .brand { min-height:44px; }
   .home-footer a { display:inline-flex; align-items:center; min-height:44px; padding:0 4px; }
+  .home-footer .footer-github { min-width:44px; margin:0 -10px; }
   .projects > .new-row:not(.quiet) .btn { font-size:11px; letter-spacing:.1em; white-space:nowrap; padding:0 8px; }
   .top .icon-btn, .more-menu > summary.icon-btn { min-width:44px; min-height:44px; }
   .more-menu .menu .row { min-height:48px; }

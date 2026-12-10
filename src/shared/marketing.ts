@@ -21,6 +21,7 @@ export const marketing = {
   aboutCourses: "This is mostly just a for-fun project, but hopefully you find it useful. If you'd like to deepen your understanding of coding and software architecture fundamentals, do check out our",
   learnLink: 'interactive courses over on Boot.dev',
   learnUrl: 'https://www.boot.dev',
+  repoUrl: 'https://github.com/bootdotdev/celesketch',
   aboutSignoff: 'Enjoy.',
   credit: 'by Boot.dev',
   share: (name: string) => `I had my AI agent map the architecture of ${name} in 3D`,
