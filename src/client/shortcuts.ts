@@ -44,7 +44,8 @@ export function useShortcuts(opts: { editable: boolean; enabled?: boolean; onUnd
       switch (e.key) {
         case 'Escape':
           if (s.mode.kind !== 'select') s.set({ mode: { kind: 'select' } })
-          else s.select({ components: [] })
+          else if (s.selection.components.length || s.selection.connections?.length) s.select({ components: [] })
+          else if (s.world !== ROOT && !s.insertCell && !s.changeTypeIds) s.director?.exit()
           break
         case 'f':
         case 'F':

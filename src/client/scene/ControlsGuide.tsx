@@ -18,7 +18,8 @@ const keyboard: Binding[] = [
   ['Q / E', 'Fly down / up'],
   ['Shift / Alt', 'Fly faster / slower'],
   ['Arrow keys', 'Orbit the camera'],
-  ['Enter / U', 'Enter the selection / go up one level'],
+  ['Enter', 'Enter the selection'],
+  ['U, Esc, or browser Back', 'Go up one level'],
   ['Esc', 'Cancel a tool, clear selection, or skip a camera journey'],
 ]
 const touch: Binding[] = [

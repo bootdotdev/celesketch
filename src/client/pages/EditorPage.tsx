@@ -15,6 +15,7 @@ import { Explorer } from '../scene/Explorer'
 import { AgentLog, Breadcrumbs, FadeOverlay, Toasts } from '../scene/Hud'
 import { ControlsGuide } from '../scene/ControlsGuide'
 import { useShortcuts } from '../shortcuts'
+import { useWorldHistory } from '../worldHistory'
 import { resetExplorer, useExplorer } from '../store'
 import { ProjectSync, newOpId, remapReferences } from '../sync'
 import { Playback, splitChanges } from '../playback'
@@ -177,6 +178,7 @@ function ProjectEditor({ id }: { id: string }) {
   )
 
   useShortcuts({ editable: true, onUndo: undo })
+  useWorldHistory()
 
   useEffect(() => {
     let es: EventSource | null = null

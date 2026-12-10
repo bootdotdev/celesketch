@@ -4,6 +4,7 @@ import { EnterSelected, Inspector } from '../editor/Inspector'
 import { SceneLoading } from '../pages/EditorPage'
 import { useShortcuts } from '../shortcuts'
 import { useExplorer } from '../store'
+import { useWorldHistory } from '../worldHistory'
 import { ControlsGuide } from './ControlsGuide'
 import { Explorer, type InitialView } from './Explorer'
 import { Breadcrumbs, FadeOverlay } from './Hud'
@@ -26,6 +27,7 @@ export function ProjectStage({ ready, initialView, embedded = false, logo, child
   const [focused, setFocused] = useState(false)
   const keysEnabled = !embedded || focused
   useShortcuts({ editable: false, enabled: keysEnabled })
+  useWorldHistory(!embedded)
   useEffect(() => {
     if (!ready) setSceneReady(false)
   }, [ready])
