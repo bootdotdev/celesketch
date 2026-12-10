@@ -9,6 +9,7 @@ import { discoverProjects, projectRow, setProjectStar, starState, type ProjectRo
 import { authorize, isMcp, oauthResponse, revokeGrants } from './oauth'
 import { agentConnectResponse } from './agentConnect'
 import { authResponse, clearSessionCookie, sessionUser } from './auth'
+import { deleteContact } from './contacts'
 import { agentSetup, setupSources } from './agent-setup'
 import { Service } from './service'
 
@@ -86,7 +87,12 @@ authed('DELETE', '/api/me', async ({ req, url, env, svc, user, base }) => {
     return Response.json({ error: { code: 'forbidden', message: 'Invalid origin' } }, { status: 403 })
   const { confirm } = await body(req)
   if (typeof confirm !== 'string' || confirm.trim().toLowerCase() !== 'delete') throw new DomainError('invalid', 'Type delete to confirm')
-  // Sign agents out first, so none of them can save a project while the rest is deleted.
+  // Customer.io goes first. If it's unreachable, nothing else has changed and the user can try again.
+  await deleteContact(env, user.email).catch(e => {
+    console.error('Customer.io contact deletion:', e.message)
+    throw new Error("We couldn't reach our email provider, so nothing was deleted. Try again in a minute.")
+  })
+  // Sign agents out next, so none of them can save a project while the rest is deleted.
   await revokeGrants(env, base, user.id)
   await svc.deleteAccount(user.id)
   return Response.json({ ok: true }, { headers: { 'Set-Cookie': clearSessionCookie(req), 'Cache-Control': 'no-store' } })

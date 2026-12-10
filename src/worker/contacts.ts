@@ -30,13 +30,34 @@ export async function syncContact(env: Env, userId: string) {
     traits.unsubscribed = true
     traits.cio_subscription_preferences = { topics: off }
   }
-  const res = await fetch('https://cdp.customer.io/v1/identify', {
-    method: 'POST',
-    headers: { Authorization: 'Basic ' + btoa(env.CUSTOMERIO_CDP_API_KEY + ':'), 'Content-Type': 'application/json', 'X-Strict-Mode': '1' },
-    body: JSON.stringify({ type: 'identify', userId: user.email, traits }),
-  })
+  const res = await pipelines(env, 'identify', { type: 'identify', userId: user.email, traits })
   if (!res.ok) throw new Error('Customer.io identify failed (' + res.status + ')')
   await env.DB.prepare('UPDATE users SET cio_synced_at = CURRENT_TIMESTAMP WHERE id = ?').bind(userId).run()
+}
+
+/**
+ * Account deletion removes the person from Customer.io. When the address also belongs to a Boot.dev or iCodeThis
+ * user, the rest of the profile isn't ours, so only the Celesketch attribute goes.
+ */
+export async function deleteContact(env: Env, email: string) {
+  if (!env.CUSTOMERIO_CDP_API_KEY) {
+    console.info('Local contact deleted', email)
+    return
+  }
+  // Without the App API key there's no way to check whose profile it is, so never delete the whole thing.
+  const shared = !env.CUSTOMERIO_APP_API_KEY || await signedUpElsewhere(env, email)
+  const res = shared
+    ? await pipelines(env, 'identify', { type: 'identify', userId: email, traits: { celesketch_user_created_at: null } })
+    : await pipelines(env, 'track', { type: 'track', userId: email, event: 'User Deleted' })
+  if (!res.ok) throw new Error('Customer.io contact deletion failed (' + res.status + ')')
+}
+
+function pipelines(env: Env, call: 'identify' | 'track', body: Record<string, unknown>) {
+  return fetch('https://cdp.customer.io/v1/' + call, {
+    method: 'POST',
+    headers: { Authorization: 'Basic ' + btoa(env.CUSTOMERIO_CDP_API_KEY + ':'), 'Content-Type': 'application/json', 'X-Strict-Mode': '1' },
+    body: JSON.stringify(body),
+  })
 }
 
 // The verification email creates a bare profile for the address, so existence alone proves nothing.
