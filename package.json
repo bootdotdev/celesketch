@@ -4,16 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run db:migrate:local && vite",
-    "build": "vite build",
+    "dev": "npm run db:migrate:local && cf dev",
+    "build": "cf build",
     "preview": "vite preview",
     "typecheck": "npm run cf-types && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json",
     "test": "vitest run",
-    "cf-types": "wrangler types",
-    "postinstall": "wrangler types",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
-    "deploy": "npm run build && npm run db:migrate:remote && wrangler deploy"
+    "cf-types": "cf workers types",
+    "postinstall": "cf workers types",
+    "db:migrate:local": "cf d1 migrations apply 6732c229-ea8c-400b-a5e4-b6fddc781149 --local",
+    "db:migrate:remote": "cf d1 migrations apply 6732c229-ea8c-400b-a5e4-b6fddc781149",
+    "deploy": "npm run build && npm run db:migrate:remote && cf deploy --prebuilt"
   },
   "dependencies": {
     "@cloudflare/workers-oauth-provider": "^1.4.0",
@@ -29,12 +29,13 @@
     "zustand": "^4.5.5"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@types/node": "^22.20.7",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "cf": "^1.2.0",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "vite": "^7.3.8",

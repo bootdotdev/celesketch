@@ -1,10 +1,10 @@
-# Dependencies and build output
+# Dependencies
 node_modules
-dist
 
-# Local Cloudflare state and generated binding types (`npm run cf-types`)
+# Local Cloudflare state, Build Output and generated binding types (`npm run cf-types`)
+.cloudflare/
+# Local state from Wrangler's test harness (src/worker/project.test.ts)
 .wrangler
-worker-configuration.d.ts
 
 # Secrets and local overrides
 .dev.vars*

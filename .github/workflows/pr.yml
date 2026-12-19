@@ -41,3 +41,7 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # Validates the Build Output and bindings without credentials or uploads.
+      - name: Deploy dry run
+        run: npx cf deploy --prebuilt --dry-run

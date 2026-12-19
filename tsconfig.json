@@ -13,5 +13,5 @@
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["vite/client"]
   },
-  "include": ["src/client", "src/shared", "src/server", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src/client", "src/shared", "src/server", "vite.config.ts", "vitest.config.ts", "cloudflare.config.ts"]
 }

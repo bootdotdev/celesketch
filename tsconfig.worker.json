@@ -8,7 +8,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "lib": ["ES2023"],
-    "types": ["./worker-configuration.d.ts", "vite/client"]
+    "types": ["./.cloudflare/types/index.d.ts", "vite/client"]
   },
   "include": ["src/worker", "src/shared", "src/server"],
   "exclude": ["src/**/*.test.ts"]
