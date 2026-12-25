@@ -76,7 +76,8 @@ export async function authorize(req: Request, env: Env, base: string, user?: Use
       const page = new Response(asset.body, asset)
       consent.headers.forEach((v, k) => page.headers.set(k, v))
       page.headers.set('Cache-Control', 'no-store')
-      page.headers.set('Referrer-Policy', 'no-referrer')
+      // `no-referrer` causes browsers to send `Origin: null` on the POST form submit below, failing the origin check.
+      page.headers.set('Referrer-Policy', 'same-origin')
       return new HTMLRewriter().on('head', {
         element(el) {
           el.setAttribute('data-client', encodeURIComponent(details.clientName))
